@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>渡桥实测 · iPhone 16 Pro 与 Windows 的传输速度</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f6fa;color:#16263b;font:15px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums;--u:#2360d7;--w:#00836b;--m:#566d84;--line:#e0e7ef}
+main,header,footer{margin:auto;width:min(1220px,94%)}header,.row,nav,.legend,.legend span,.toggle,.brand{display:flex;align-items:center;gap:14px}header,.row{justify-content:space-between;flex-wrap:wrap}header{padding:23px 0;border-bottom:1px solid #dbe3ed}.brand{font-weight:700;letter-spacing:.01em}.brand svg{width:34px}nav{gap:24px}a{color:#2356a8;text-underline-offset:4px}nav a{text-decoration:none;color:#425d79;font-size:14px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.4vw,44px);letter-spacing:-.04em;line-height:1.3;margin:7px 0 10px}h2{font-size:21px;line-height:1.45}h3{font-size:18px}small,.muted,.eyebrow,figcaption{color:var(--m);font-size:13px}.hero{padding:34px 0 24px}.eyebrow{font-weight:650;letter-spacing:.09em}.hero p{font-size:16px;color:#4b6077;max-width:900px}.metrics,.grid{display:grid;gap:16px;margin:0 0 18px}.metrics{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:24px 26px;border-radius:19px;background:white;border:1px solid var(--line);box-shadow:0 3px 8px #263a6303;min-width:0}.metrics .card{padding:17px 22px}.metrics strong{display:block;font-size:clamp(23px,2.7vw,34px);line-height:1.25;margin:5px 0;letter-spacing:-.025em}.metrics small{display:block}.metrics b,.tag{font-size:13px;font-weight:600}.u{color:var(--u)}.w{color:var(--w)}.tag{display:inline-flex;padding:4px 10px;border-radius:9px;background:#e9f6f1;color:#08715d}
+.card>p,.row+p{font-size:14px;color:var(--m);margin-top:7px}.toggle{background:#f0f4f9;border-radius:11px;gap:2px;padding:4px;flex-wrap:wrap}button,input{font:inherit}button{cursor:pointer;border:none;background:none;padding:7px 12px;border-radius:8px;font-size:13px;color:#4d637c;font-weight:600}button[aria-pressed=true]{color:#164cbb;background:white;box-shadow:0 1px 5px #223e671b}button:focus-visible,svg:focus-visible,input:focus-visible{outline:3px solid #94b8fa;outline-offset:3px}button:hover{color:var(--u)}
+#curve,.full{margin-bottom:18px}.legend{margin:16px 0 2px;flex-wrap:wrap;font-size:14px;gap:26px}.legend span{gap:8px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor}.chart{position:relative;margin:12px 0 5px;min-width:0}.chart svg{display:block;width:100%;overflow:visible;touch-action:pan-y}.chart text{font-family:inherit;font-size:12px;fill:#63768a}.vline{stroke:#8798ad;stroke-dasharray:3 3}.tip{display:none;pointer-events:none;background:#112944f5;color:white;padding:10px 13px;border-radius:10px;position:absolute;font-size:13px;line-height:1.8;z-index:3;box-shadow:0 6px 22px #0c24532e;white-space:nowrap}.tip strong{font-size:14px}.insight{font-size:14px;margin-top:14px;background:#f4f7fc;padding:13px 17px;border-radius:12px;color:#3a536c}.insight b{color:#132943}.bars{margin:17px 0}.bar{margin:15px 0 18px}.bar .row{font-size:14px;gap:6px}.rail{margin-top:6px;height:14px;display:flex;background:#edf2f7;border-radius:5px;overflow:hidden}.rail>span{height:100%;display:block}.rail .extra{background:repeating-linear-gradient(-45deg,#849bb8,#849bb8 2px,#bed0e5 2px,#bed0e5 4px)}.rail .b0{background:#ecb542}.rail .b1{background:#99bafd}.rail .b2{background:var(--u)}.rail .b3{background:#32b69a}.rail .b4{background:var(--w)}
+.tbl{overflow:auto;margin-top:15px;border-radius:10px}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}th{background:#f0f4f9;color:#526980;font-size:13px;font-weight:550}td,th{padding:10px 13px;border-bottom:1px solid #e9eef4}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#f7f9fd}.compare table{text-align:left;white-space:normal;min-width:680px}.compare td{vertical-align:top}.compare td:first-child{font-weight:600;width:24%}.compare td:nth-child(2){width:32%}
+.eta{display:flex;align-items:center;gap:16px;margin:19px 0 26px}.eta input{flex:1;min-width:0;accent-color:var(--u)}.eta output{font-weight:700;min-width:74px}.label{font-size:13px;display:flex;flex-wrap:wrap;gap:9px;color:#43566d}.label span{display:flex;align-items:center;gap:4px}.label i{width:11px;height:11px;border-radius:3px}.detail{color:#53677b;font-size:14px;margin:13px 0 0}.note{padding:19px;background:#f4f7fb;border-radius:14px;margin-top:14px}.tree{padding:16px;background:#142b44;border-radius:12px;color:#d9edff;overflow:auto;font-size:14px}.links{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}footer{padding:4px 0 34px;color:var(--m);font-size:13px}.links a{text-decoration:none}.pair{display:flex;justify-content:space-between;gap:20px;align-items:center}.chart-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.chart-title strong{font-size:24px;letter-spacing:-.7px}.snap{margin-top:7px;font-size:13px;color:#586d85}section{scroll-margin-top:15px}
+@media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.card{padding:19px}.hero{padding:23px 0}.brand{gap:9px}nav{gap:14px}}
+@media(max-width:590px){main,header,footer{width:94%}header{padding:15px 0}nav{display:none}.metrics{gap:9px}.metrics .card{padding:14px}.metrics small{font-size:11px}.card{padding:15px;border-radius:15px}.toggle button{padding:7px 8px;font-size:12px}.legend{gap:7px 17px}.legend span{font-size:13px}.hero p{font-size:14px}h2{font-size:18px}.row{gap:9px}.card>p{font-size:13px}}
+@media print{body{background:white}nav,.toggle,button{display:none}.card,.grid{break-inside:avoid}.tbl{overflow:visible}.compare table,table{min-width:0;font-size:10px}td,th{padding:6px}*{print-color-adjust:exact}}
+</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#245add"/><path d="M6 25C14 25 14 12 23 12H31M26 7L31 12L26 17M34 15C26 15 26 28 17 28H9M14 23L9 28L14 33" fill="none" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>渡桥 AirBridge <span class="muted">传输实测</span></div><nav><a href="#curve">速率曲线</a><a href="#records">原始记录</a><a href="#cable">选线依据</a><a href="#paths">方案比较</a></nav></header>
+<main>
+<section class="hero"><div class="eyebrow">2026.12.18　 /　 Windows 11　→　iPhone 16 Pro</div>
+<h1>同一份 4.30 GB 文件，Wi‑Fi 快了 107 秒</h1>
+<p>这台电脑使用 iPhone 随附充电线，实测只协商到 USB 2.0。当前优先用 Wi‑Fi 直连。想换线，买明确标注 10 Gbps 的 USB-C 数据线即可。</p></section>
+<section class="metrics">
+<div class="card"><b class="w">Wi‑Fi 全程</b><strong class="w">82.58 秒</strong><small>写入平均 55.66 MB/s</small></div>
+<div class="card"><b class="u">USB 2.0 全程</b><strong class="u">189.90 秒</strong><small>写入平均 23.14 MB/s</small></div>
+<div class="card"><b>Wi‑Fi 节约时间</b><strong>56.5%</strong><small>包含连接、写入和校验</small></div>
+<div class="card"><b>完整性校验</b><strong>8 / 8</strong><small>两条路径各完成 4 次</small></div>
+</section>
+<section id="curve" class="card">
+<div class="row"><h2>逐秒写入速率</h2><div class="toggle" id="switch" role="group" aria-label="选择测试轮次"><button data-run="3" aria-pressed="true">4.30 GB</button><button data-run="0">1 GiB · 1</button><button data-run="1">1 GiB · 2</button><button data-run="2">1 GiB · 3</button></div></div>
+<p>从每条路径实际开始写入时分别计时。移动指针、轻触或使用方向键查看单秒数据。传完的位置结束绘制。</p>
+<div class="legend" id="means"></div>
+<div class="chart" id="speed"></div><div class="insight" id="readout" aria-live="polite"></div>
+</section>
+<div class="grid">
+<section class="card"><h3>累计写入量</h3><p>同一轮测试，曲线越陡，单位时间写入的数据越多。</p><div id="bytes" class="chart"></div><div id="acc-note" class="snap"></div></section>
+<section class="card"><h3>传输时间花在哪里</h3><p>色块表示写入，斜纹包含连接、预检、校验和提交。</p><div id="parts" class="bars"></div><div id="part-note" class="insight"></div></section>
+<section class="card"><h3>速度落在哪些区间</h3><p>按完整秒数计占比，悬停色块查看区间内秒数。</p><div id="hist" class="bars"></div><div id="legend-hist" class="label"></div><div id="hist-note" class="snap"></div></section>
+<section class="card"><h3>速度波动与确认间隔</h3><p>横线为 P10 到 P90，圆点为中位数。CV 越低，秒间波动越小。</p><div id="variance" class="bars"></div><div id="var-note" class="snap"></div></section>
+</div>
+<section class="card full" id="records"><div class="row"><h2>八次实机记录</h2><span class="tag">校验全部通过</span></div>
+<p>前三对为 1 GiB，最后一对为 4,303,356,031 字节。每一对使用同一份新生成的随机文件。点击上方测试轮次可查对应曲线。</p>
+<div class="tbl"><table><thead><tr><th>测试</th><th>总用时 s</th><th>写入 s</th><th>写入 MB/s</th><th>全程 MB/s</th><th>P10</th><th>P50</th><th>P90</th><th>CV %</th><th>最长间隔 ms</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="insight">上一轮没有保留逐秒记录。该轮 4.30 GB 有线全程为 152.82 秒，无线为 87.97 秒。两轮无线都更快，有线本次耗时增加了约 37 秒。没有用早期均速推算曲线。</div></section>
+<div class="grid">
+<section id="cable" class="card"><h3>线材升级到哪一档</h3><p>以 iPhone 16 Pro 为终端，按共同支持的模式折算理论上限。单位 MB/s，未扣除任何开销。</p>
+<div id="cables"></div><div class="insight"><b>只为这部手机，推荐 USB 10Gbps。</b> 5 Gbps 也可能足够跑满应用协议。20、40、80 Gbps 的线材需支持对应 USB 3 回退模式，不能提高手机端上限。</div></section>
+<section class="card"><h3>估算其他文件需要多久</h3><p>按 4.30 GB 这轮的平均写入速率，将一次连接及校验开销近似固定。仅用于估算单个大文件。</p>
+<label class="eta" for="size">大小 <input type="range" id="size" min="1" max="40" step="0.5" value="8"><output id="amount">8 GB</output></label><div id="estimates"></div><div class="insight" id="saved"></div>
+<p>接口速率、应用写入速度和全程速度分别回答不同问题。Thunderbolt 4 可达 40 Gbps，而随附线为 USB 2.0，手机最高支持 USB 10 Gbps。不能用充电瓦数推算数据能力。</p></section></div>
+<section class="card full compare" id="paths"><h2>有线与无线方式的速度和稳定性</h2><p>仅前两行使用本次实测数据。社区单例保留原设备和场景，未测方案不打分。</p>
+<div class="tbl"><table><thead><tr><th>传输路径</th><th>速率证据</th><th>稳定性与使用限制</th></tr></thead><tbody>
+<tr><td class="u">USB 2.0 文稿直连</td><td>本次 23.14–29.20 MB/s</td><td>4/4 校验通过。短测稳定，大文件有降速。支持校验续传。</td></tr>
+<tr><td class="w">Wi‑Fi 配对直连</td><td>本次 55.66–65.81 MB/s</td><td>4/4 校验通过。需要局域网可发现。可直接写入 App。</td></tr>
+<tr><td>USB 3 与官方文件共享</td><td><a href="https://forums.macrumors.com/threads/file-transfer-speed-results-for-iphone-15-pro-series-much-lower-than-advertised.2403915/">15 Pro Max 配 10 Gbps 线</a>传 4 GB 单文件约 90–110 MB/s</td><td>Windows iTunes，同机 2 万首歌为 35–50 MB/s。这台 16 Pro 未换线实测。</td></tr>
+<tr><td>USB-C 移动 SSD</td><td><a href="https://www.chongdiantou.com/archives/274263.html">15 Pro Max 外接测试</a>从盘导入手机约 125、153 MB/s</td><td>另一次反向导出约 722 MB/s。中转要计电脑写盘和手机导入两段，需检查供电与格式。</td></tr>
+<tr><td>SMB 与文件 App</td><td>未测。<a href="https://www.reddit.com/r/ios/comments/l7p6up">Mac 与 iPad 旧案例</a>约 10 MB/s</td><td>同一环境下其他协议也慢，难以归因。需验证共享权限、中断恢复和锁屏。</td></tr>
+<tr><td>HTTP / WebDAV</td><td>未测。若经过千兆有线网卡，理论值为 125 MB/s</td><td>可考察 <a href="https://github.com/sigoden/dufs">dufs</a> 与 <a href="https://github.com/9001/copyparty">copyparty</a>。续传还取决于客户端，需限制共享范围。</td></tr>
+<tr><td>LocalSend</td><td><a href="https://github.com/localsend/localsend/issues/384">早期用户个案</a>约 20 MB/s</td><td>需安装客户端。旧版有<a href="https://github.com/localsend/localsend/issues/1506">大文件故障反馈</a>，不能推断新版本。</td></tr>
+<tr><td>iMazing、爱思助手、3uTools</td><td>无同条件数据</td><td>功能和授权各异，本次未试装或验证。</td></tr>
+</tbody></table></div></section>
+<div class="grid"><section class="card"><h3>游戏镜像与 aoc</h3><p>aoc 表示附加内容，常见于 DLC。按游戏标题 ID 分目录，保留原始文件名和子目录。没有附加内容可以没有 aoc。一个 IMG 不一定对应一套 DLC。</p>
+<pre class="tree">Documents/games/&lt;Title ID&gt;/
+├── romfs.img     主镜像
+├── aoc/          附加内容
+│   └── &lt;ID&gt;.img
+└── cheats/       独立保留</pre>
+<p>建议保留一个顺序队列和两种连接，逐文件校验后改名。两条路径可以切换续传，上一轮已验证 USB 写入 68 MiB 后经无线继续剩余 956 MiB。集成仍为后续工作。</p></section>
+<section class="card"><h3>测量方法与边界</h3><p>Dell Pro 16 PC16250，iPhone 16 Pro，Windows 11。通过 pymobiledevice3 11.78.1 写入允许文件共享的 App。USB 显式选择有线，Wi‑Fi 用 Bonjour 发现和配对 TCP 直连。无线测量时数据线仍插着，无线大文件期间 WLAN 发出约 4.32 GB。</p>
+<p>每块 1 MiB，最多 4 块在途。按序记录 14354 次成功写入确认，聚合为 429 个区间。末尾不足一秒只计入总量和均速。P10、P50、P90 为完整秒的分位数。CV 为总体标准差与均值之比。</p>
+<p>比对文件大小和两端 SHA-1，额外经 USB 回读首尾、中间与 4 GiB 边界。没有传游戏、没有换线，也未覆盖拔线、锁屏和长期故障率。</p></section></div>
+</main><footer><div class="links"><a href="https://support.apple.com/zh-cn/105099">Apple 数据线规格</a><a href="https://www.dell.com/en-us/shop/laptop-computers/spd/dellpro16laptoppc16250/pc16250_reg_01">Dell 端口</a><a href="https://www.usb.org/sites/default/files/usb_data_performance_language_usage_guidelines_jan_2024.pdf">USB-IF 速率分级</a><a href="https://github.com/LNPANDY/NX2Apple/blob/main/frontend/README.md">NX2Apple 目录结构</a><a href="https://github.com/doronz88/pymobiledevice3">pymobiledevice3</a></div><p class="detail">所有图表数据均内嵌，可离线查看。点击参考资料才会访问外部网站。</p></footer>
+<script>
+const runs=[{"id":"usb1","mode":"usb","size":1073741824,"total":39.135083,"write":37.1164099,"speed":28.92903238467576,"net":27.436809677904602,"p10":27.262976,"p50":29.360128,"p90":30.408704,"cv":3.324671560355526,"minimum":27.262976,"maximum":30.408704,"gap":102.7134,"packets":1024,"verified":true,"wlan_bytes":435187,"bins":[29360128,29360128,28311552,27262976,28311552,28311552,27262976,27262976,30408704,30408704,27262976,27262976,29360128,28311552,29360128,29360128,29360128,29360128,30408704,29360128,29360128,29360128,29360128,29360128,29360128,28311552,29360128,30408704,29360128,28311552,29360128,30408704,28311552,28311552,28311552,27262976,29360128,4194304]},{"id":"wifi1","mode":"wifi","size":1073741824,"total":20.225815,"write":17.225901,"speed":62.33298473037782,"net":53.087691348902375,"p10":56.623104,"p50":62.91456,"p90":67.108864,"cv":6.740412925711602,"minimum":52.4288,"maximum":68.15744,"gap":79.8103,"packets":1024,"verified":true,"wlan_bytes":1076904381,"bins":[52428800,63963136,60817408,59768832,63963136,53477376,60817408,62914560,58720256,62914560,65011712,60817408,63963136,68157440,67108864,62914560,67108864,18874368]},{"id":"usb2","mode":"usb","size":1073741824,"total":38.738537,"write":36.7685496,"speed":29.202724493652585,"net":27.717665847835192,"p10":27.262976,"p50":29.360128,"p90":30.408704,"cv":3.503745441835611,"minimum":27.262976,"maximum":30.408704,"gap":66.3217,"packets":1024,"verified":true,"wlan_bytes":514081,"bins":[29360128,29360128,30408704,29360128,30408704,28311552,30408704,30408704,29360128,29360128,29360128,28311552,30408704,29360128,30408704,30408704,30408704,29360128,28311552,29360128,30408704,29360128,29360128,28311552,27262976,28311552,29360128,29360128,29360128,30408704,27262976,27262976,27262976,29360128,29360128,27262976,22020096]},{"id":"wifi2","mode":"wifi","size":1073741824,"total":19.357071,"write":16.316633,"speed":65.80658056107532,"net":55.47026324385543,"p10":62.91456000000001,"p50":66.584576,"p90":70.77888,"cv":9.699484522385712,"minimum":42.991616,"maximum":71.303168,"gap":107.2215,"packets":1024,"verified":true,"wlan_bytes":1076896434,"bins":[42991616,71303168,67108864,65011712,65011712,62914560,67108864,66060288,71303168,62914560,70254592,65011712,66060288,69206016,67108864,69206016,25165824]},{"id":"usb3","mode":"usb","size":1073741824,"total":38.884902,"write":36.9461749,"speed":29.062327207247645,"net":27.61333496481488,"p10":27.262976,"p50":29.360128,"p90":30.408704,"cv":4.666244995430624,"minimum":24.117248,"maximum":31.45728,"gap":61.2085,"packets":1024,"verified":true,"wlan_bytes":349183,"bins":[28311552,30408704,29360128,29360128,27262976,27262976,27262976,28311552,24117248,28311552,27262976,28311552,30408704,29360128,29360128,29360128,28311552,29360128,29360128,28311552,30408704,28311552,29360128,29360128,30408704,29360128,30408704,29360128,29360128,30408704,27262976,29360128,29360128,30408704,30408704,31457280,29360128]},{"id":"wifi3","mode":"wifi","size":1073741824,"total":20.411294,"write":17.4370973,"speed":61.57801413426763,"net":52.605279410506746,"p10":53.47737600000001,"p50":61.865984,"p90":66.4797184,"cv":8.879726047853303,"minimum":49.283072,"maximum":69.206016,"gap":84.0508,"packets":1024,"verified":true,"wlan_bytes":1076922593,"bins":[49283072,58720256,61865984,59768832,62914560,58720256,69206016,61865984,50331648,55574528,66060288,66060288,62914560,61865984,66060288,67108864,66060288,29360128]},{"id":"usb4","mode":"usb","size":4303356031,"total":189.90342,"write":185.9567435,"speed":23.141704624441328,"net":22.660761091085142,"p10":3.145728,"p50":28.311552,"p90":30.408704,"cv":44.265236803944724,"minimum":1.048576,"maximum":31.45728,"gap":1259.4466,"packets":4105,"verified":true,"wlan_bytes":2844349,"bins":[27262976,30408704,29360128,23068672,22020096,25165824,25165824,28311552,30408704,25165824,6291456,3145728,2097152,2097152,4194304,4194304,7340032,2097152,1048576,3145728,1048576,2097152,2097152,1048576,1048576,1048576,1048576,2097152,2097152,2097152,2097152,2097152,1048576,3145728,3145728,2097152,3145728,5242880,4194304,3145728,3145728,4194304,4194304,6291456,7340032,10485760,9437184,18874368,19922944,19922944,25165824,26214400,27262976,28311552,27262976,27262976,28311552,29360128,23068672,30408704,30408704,30408704,27262976,29360128,29360128,29360128,28311552,29360128,30408704,28311552,27262976,29360128,29360128,29360128,28311552,28311552,27262976,28311552,20971520,26214400,26214400,27262976,27262976,26214400,29360128,29360128,29360128,28311552,28311552,27262976,29360128,29360128,28311552,29360128,29360128,29360128,30408704,29360128,30408704,29360128,29360128,29360128,28311552,29360128,26214400,28311552,26214400,28311552,28311552,29360128,29360128,29360128,29360128,29360128,30408704,29360128,30408704,29360128,29360128,29360128,31457280,29360128,30408704,29360128,29360128,29360128,29360128,28311552,29360128,29360128,30408704,29360128,29360128,28311552,29360128,28311552,31457280,31457280,30408704,31457280,30408704,30408704,30408704,29360128,29360128,30408704,27262976,20971520,17825792,24117248,29360128,29360128,30408704,29360128,29360128,30408704,30408704,30408704,29360128,29360128,28311552,28311552,28311552,29360128,29360128,31457280,29360128,30408704,29360128,30408704,29360128,29360128,31457280,29360128,24117248,28311552,28311552,29360128,24117248,23068672,22020096,25165824,22020096,17825792,19922944,17825919]},{"id":"wifi4","mode":"wifi","size":4303356031,"total":82.581594,"write":77.3143538,"speed":55.66050570806168,"net":52.11035319807463,"p10":47.185919999999996,"p50":57.67168,"p90":62.91456000000001,"cv":11.90952486728186,"minimum":31.45728,"maximum":65.011712,"gap":171.5702,"packets":4105,"verified":true,"wlan_bytes":4317323431,"bins":[52428800,58720256,60817408,58720256,61865984,62914560,62914560,63963136,62914560,59768832,60817408,59768832,61865984,62914560,62914560,63963136,57671680,61865984,57671680,57671680,60817408,65011712,59768832,63963136,54525952,52428800,57671680,57671680,59768832,55574528,57671680,59768832,58720256,61865984,53477376,54525952,47185920,49283072,51380224,52428800,52428800,51380224,36700160,60817408,57671680,61865984,63963136,60817408,59768832,57671680,49283072,57671680,53477376,57671680,51380224,47185920,31457280,51380224,51380224,54525952,54525952,55574528,56623104,58720256,55574528,52428800,59768832,57671680,42991616,46137344,46137344,47185920,37748736,53477376,54525952,47185920,46137344,16777343]}];
+const $=id=>document.getElementById(id),fmt=n=>n.toFixed(2),color=r=>r.mode==='usb'?'#2360d7':'#00836b',name=r=>r.mode==='usb'?'USB 2.0':'Wi-Fi',label=r=>'<span style="color:'+color(r)+'"><i class="dot"></i> '+name(r)+'</span>'
+let index=3;
+const pair=()=>runs.slice(2*index,2*index+2)
+function plot(id,volume){
+ const box=$(id),W=Math.max(240,box.clientWidth),H=volume?222:Math.min(316,Math.max(244,W*.265)),L=43,T=12,R=W-18,B=H-32,ds=pair();
+ const step=index===3?(W<550?40:20):(W<450?10:5),xmax=Math.ceil(Math.max(...ds.map(r=>r.write))/step)*step,ymax=volume?(index===3?5:1.2):80
+ const x=t=>L+t/xmax*(R-L),y=v=>B-v/ymax*(B-T)
+ let html='<svg role="img" aria-label="'+(volume?'累计写入量，GB':'每秒写入速率，MB/s')+'，方向键查看" tabindex="0" viewBox="0 0 '+W+' '+H+'">'
+ const line=(x1,y1,x2,y2)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#e2e9f1"/>'
+ const txt=(a,b,t,anchor='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'">'+t+'</text>'
+ for(let i=0,n=volume&&index===3?5:4;i<=n;i++){
+ let v=ymax*i/n;html+=line(L,y(v),R,y(v))+txt(L-10,y(v)+4,Number(v.toFixed(1)),'end')}
+ for(let i=0;i<=xmax;i+=step)html+=txt(x(i),B+23,i+(i===xmax?' s':''))
+ if(index===3&&!volume){html+='<rect x="'+x(10)+'" y="'+y(37)+'" width="'+(x(40)-x(10))+'" height="'+(B-y(37))+'" fill="#fff2dd" rx="5"/>';if(W>630)html+=txt(x(25),y(31),'USB 低速段')}
+ const curves=ds.map(r=>{
+ let sum=0,pts=volume?[[0,0]]:[]
+ r.bins.forEach((v,i)=>{sum+=v;if(volume)pts.push([Math.min(i+1,r.write),sum/1e9]);else if(i+1<=r.write)pts.push([i+1,v/1e6])})
+ html+='<polyline fill="none" stroke="'+color(r)+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="'+pts.map(([s,n])=>x(s).toFixed(2)+','+y(n).toFixed(2)).join(' ')+'"/>'
+ return pts})
+ html+='<g class="cursor"></g></svg><div class="tip"></div>';box.innerHTML=html
+ const svg=box.querySelector('svg'),cursor=box.querySelector('.cursor'),tip=box.querySelector('.tip')
+ let t=1
+ function hide(){tip.style.display='none';cursor.innerHTML=''}
+ function show(n){
+ t=Math.min(Math.max(1,n),Math.max(...ds.map(r=>Math.floor(r.write))))
+ let shape='<path class="vline" d="M'+x(t)+' '+T+'V'+B+'"/>',hint='<strong>第 '+t+' 秒</strong>'
+ curves.forEach((pts,j)=>{
+ const pt=pts.find(p=>p[0]===t),r=ds[j]
+ if(pt)shape+='<circle fill="'+color(r)+'" stroke="white" stroke-width="2" cx="'+x(t)+'" cy="'+y(pt[1])+'" r="5"/>'
+ hint+='<br>'+name(r)+'　'+(pt?fmt(pt[1])+(volume?' GB':' MB/s'):'已结束')})
+ cursor.innerHTML=shape;tip.innerHTML=hint;tip.style.display='block';tip.style.top='4px';tip.style.left=Math.max(0,x(t)+14+tip.offsetWidth>W?x(t)-tip.offsetWidth-12:x(t)+14)+'px'
+ }
+ svg.onpointermove=e=>show(Math.round((e.clientX-svg.getBoundingClientRect().left-L)*xmax/(R-L)))
+ svg.onpointerdown=svg.onpointermove;svg.onpointerleave=hide;svg.onblur=hide;svg.onfocus=()=>show(t)
+ svg.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(t+(e.key==='ArrowRight'?1:-1))}if(e.key==='Escape')hide()}
+}
+function bar(a,b,parts){
+ return '<div class="bar"><div class="row"><span>'+a+'</span><b>'+b+'</b></div><div class="rail">'+parts+'</div></div>'
+}
+const block=(w,c,cls='',tip='')=>'<span class="'+cls+'" title="'+tip+'" style="width:'+w+'%;'+(c?'background:'+c:'')+'"></span>'
+const buckets=['< 10','10–25','25–40','40–55','≥ 55']
+function render(){
+ const [u,w]=pair(),ds=[u,w],max=Math.max(u.total,w.total)
+ document.querySelectorAll('#switch button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.run===index)))
+ $('means').innerHTML=ds.map(r=>'<span style="color:'+color(r)+'"><i class="dot"></i>'+name(r)+' <b>'+fmt(r.speed)+' MB/s</b></span>').join('')
+ plot('speed',false);plot('bytes',true)
+ $('readout').innerHTML=index===3?'<b>留意第 11–40 秒。</b> USB 在这段的均速降至 2.69 MB/s，第 51–180 秒恢复到 28.67 MB/s。现有记录不足以确定降速原因。':'<b>1 GiB · 第 '+(index+1)+' 轮。</b> USB 与 Wi-Fi 的逐秒波动系数分别为 '+fmt(u.cv)+'% 和 '+fmt(w.cv)+'%。两份文件都通过完整性校验。'
+ $('acc-note').textContent='写完 '+fmt(u.size/1e9)+' GB，USB 用了 '+fmt(u.write)+' 秒，Wi-Fi 用了 '+fmt(w.write)+' 秒。'
+ $('parts').innerHTML=ds.map(r=>bar(label(r),fmt(r.total)+' 秒',block(r.write/max*100,color(r))+block((r.total-r.write)/max*100,'','extra'))+'<small>写入 '+fmt(r.write)+' 秒　其他 '+fmt(r.total-r.write)+' 秒</small>').join('')
+ $('part-note').innerHTML='本轮 Wi-Fi 共节约 <b>'+fmt(u.total-w.total)+' 秒</b>，全程均速为 USB 的 <b>'+fmt(w.net/u.net)+' 倍</b>。'
+ $('hist').innerHTML=ds.map(r=>{
+ let n=Math.floor(r.write),cnt=[0,0,0,0,0]
+ r.bins.slice(0,n).forEach(v=>cnt[[10,25,40,55,Infinity].findIndex(t=>v<t*1e6)]++)
+ return bar(label(r),n+' 个完整秒',cnt.map((v,i)=>block(100*v/n,'','b'+i,buckets[i]+' MB/s · '+v+' 秒')).join(''))}).join('')
+ $('hist-note').textContent='低于 10 MB/s 的完整秒数　'+ds.map(r=>name(r)+' '+r.bins.slice(0,Math.floor(r.write)).filter(v=>v<1e7).length).join('　/　')
+ $('variance').innerHTML=ds.map(r=>'<div class="bar"><div class="row">'+label(r)+'<b>CV '+fmt(r.cv)+'%</b></div><div style="height:8px;background:#edf2f7;border-radius:4px;margin:14px 0 9px;position:relative"><span style="position:absolute;left:'+r.p10/80*100+'%;width:'+(r.p90-r.p10)/80*100+'%;background:'+color(r)+'66;height:8px;border-radius:4px"></span><i style="position:absolute;width:14px;height:14px;border-radius:50%;background:'+color(r)+';left:'+r.p50/80*100+'%;margin:-3px 0 0 -7px"></i></div><small>P10 '+fmt(r.p10)+'　P50 '+fmt(r.p50)+'　P90 '+fmt(r.p90)+' MB/s</small></div>').join('')
+ $('var-note').textContent='最长确认间隔　'+ds.map(r=>name(r)+' '+fmt(r.gap)+' ms').join('　/　')
+}
+$('switch').onclick=e=>{let b=e.target.closest('[data-run]');if(b){index=+b.dataset.run;render()}}
+$('legend-hist').innerHTML=buckets.map((b,i)=>'<span><i style="background:'+['#ecb542','#99bafd','#2360d7','#32b69a','#00836b'][i]+'"></i>'+b+'</span>').join('')+' MB/s'
+$('rows').innerHTML=runs.map((r,i)=>'<tr><td>'+label(r)+' · '+(i<6?'1 GiB #'+(Math.floor(i/2)+1):'4.30 GB')+'</td>'+['total','write','speed','net','p10','p50','p90','cv','gap'].map(k=>'<td>'+fmt(r[k])+'</td>').join('')+'</tr>').join('')
+$('cables').innerHTML=[['USB 2.0 · 480 Mbps',60],['USB 5Gbps',625],['USB 10Gbps · 推荐',1250],['20 / 40 / 80 Gbps 兼容线',1250]].map(([l,n],i)=>bar(l,n+' MB/s',block(n/1250*100,i===2?'#00836b':'#749bde'))).join('')
+function estimate(){
+ const n=+$('size').value;$('amount').textContent=n+' GB'
+ const ds=runs.slice(-2),ts=ds.map(r=>n*1000/r.speed+r.total-r.write)
+ const time=t=>Math.floor(t/60)+' 分 '+Math.floor(t%60)+' 秒'
+ $('estimates').innerHTML=ds.map((r,i)=>bar(label(r),time(ts[i]),block(ts[i]/ts[0]*100,color(r)))).join('')
+ $('saved').innerHTML='按本轮表现，Wi-Fi 预计节约 <b>'+time(ts[0]-ts[1])+'</b>。实际网络和设备负载会改变结果。'
+}
+$('size').oninput=estimate;estimate();render();let resize;window.onresize=()=>{clearTimeout(resize);resize=setTimeout(render,100)}
+</script></body></html>
